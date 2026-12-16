@@ -18,6 +18,7 @@ duration = int(os.getenv("DURATION",3))
 
 def recordAudio():
     #Recording
+    print("Comecando a gravar....")
     audio = sd.rec(int(duration * fs), samplerate=fs, channels=1, device='default', dtype='float32')
     sd.wait()
 

@@ -1,4 +1,6 @@
-from utils import recordAudio, transcribeAudio,writeAurora, fetchAudio
+from utils import transcribeAudio,writeAurora, fetchAudio
+from vad import gravar_com_vad
+import soundfile as sf
 from elevenlabs.client import ElevenLabs
 import sounddevice as sd
 import threading
@@ -19,7 +21,12 @@ def handleQueue(currentTranscription, elevenlabs,audio_queue):
     finally:
         audio_queue.put(FIM)
 
-# recordAudio()
+audio = gravar_com_vad()
+if audio is None:
+    print("Nenhuma fala detectada.")
+    raise SystemExit
+
+sf.write("user_audio.wav", audio, fs)
 
 FIM = None
 audio_queue = queue.Queue()
