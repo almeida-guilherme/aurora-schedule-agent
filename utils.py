@@ -40,7 +40,7 @@ def transcribeAudio():
     return transcription.text
 
 
-def speakAurora(elevenlabs,contentText,stream):
+def fetchAudio(elevenlabs,contentText):
     leftover = b""
 
     audio = elevenlabs.text_to_speech.stream(
@@ -56,10 +56,7 @@ def speakAurora(elevenlabs,contentText,stream):
         usable = len(data) - (len(data) % 2)
         leftover = data[usable:]
         samples = np.frombuffer(data[:usable], dtype=np.int16)
-        stream.write(samples.reshape(-1, 1))
-
-    return None
-
+        yield samples.reshape(-1, 1)
 
 from dotenv import load_dotenv
 
@@ -86,6 +83,5 @@ def writeAurora(currentTranscription):
             chunks_gathered.append(msg.content)
             if msg.content.endswith(specialText):
                 text_completed = "".join(chunks_gathered)
-                print(text_completed.strip())
                 chunks_gathered = []
                 yield text_completed.strip()
