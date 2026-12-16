@@ -1,21 +1,20 @@
 from utils import recordAudio, transcribeAudio,speakAurora,writeAurora
 from elevenlabs.client import ElevenLabs
 from elevenlabs.play import play
+import sounddevice as sd
+import numpy as np
 
 from dotenv import load_dotenv
 import os
 load_dotenv()
-
 elevenlabs = ElevenLabs(api_key=os.getenv("ELEVENLABS_API_KEY"))
 
-writeAurora("Oii Aurora")
-
 # recordAudio()
-# currentTranscription = transcribeAudio()
-# currentContent = writeAurora(currentTranscription)
-# speakAurora(currentContent)
-# print(currentTranscription)
-
-#print("Com Stream")
-
-#speakAurora(elevenlabs,"Meu nome é Aurora e eu trabalho no restaurante vermelhinho. Um beijo para o Muca")
+print("Inicio")
+currentTranscription = transcribeAudio()
+with sd.OutputStream(samplerate=16000, channels=1, dtype="int16") as stream:
+    currentContent = writeAurora(currentTranscription)
+    print("break")
+    print(currentContent)
+    for texto in currentContent:
+        speakAurora(elevenlabs,texto,stream)
