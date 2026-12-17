@@ -48,6 +48,7 @@ def fetchAudio(elevenlabs,contentText):
         text= contentText,
         voice_id="hpp4J3VqNfWAUOO0d1Us",
         model_id="eleven_flash_v2_5",
+        #model_id="scribe_v3_live",
         output_format="pcm_16000",
     )
     for chunk in audio:

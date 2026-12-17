@@ -16,7 +16,7 @@ def ms_para_pedacos(ms):
     return int(ms / MS_POR_PEDACO)
 
 PEDACOS_INICIO = ms_para_pedacos(160)      # voz seguida para começar
-PEDACOS_FIM = ms_para_pedacos(800)         # silêncio seguido para terminar
+PEDACOS_FIM = ms_para_pedacos(1200)         # silêncio seguido para terminar
 PEDACOS_TIMEOUT = ms_para_pedacos(5000)    # ninguém falou
 PEDACOS_MAXIMO = ms_para_pedacos(15000)    # fala longa demais
 PEDACOS_PRE_FALA = ms_para_pedacos(320)    # áudio guardado antes da confirmação
