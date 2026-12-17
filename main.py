@@ -5,7 +5,7 @@ import threading
 
 import sounddevice as sd
 from dotenv import load_dotenv
-from elevenlabs import AudioFormat, CommitStrategy, ElevenLabs, RealtimeAudioOptions
+from elevenlabs import ElevenLabs
 
 from stt import TranscritorAoVivo
 from utils import fetchAudio, writeAurora
@@ -48,16 +48,7 @@ MAX_TURNOS = 10   # TEMPORÁRIO: só para os testes não rodarem para sempre
 
 
 async def main():
-    connection = await elevenlabs.speech_to_text.realtime.connect(
-        RealtimeAudioOptions(
-            model_id="scribe_v3_live",
-            audio_format=AudioFormat.PCM_16000,
-            sample_rate=16000,
-            commit_strategy=CommitStrategy.MANUAL,
-        )
-    )
-    transcritor = TranscritorAoVivo(connection)   # uma vez por ligação
-    keepalive = asyncio.create_task(transcritor.manter_viva())
+    transcritor = await TranscritorAoVivo.conectar(os.getenv("ELEVENLABS_API_KEY"))
     silencios_seguidos = 0
 
     try:
@@ -81,8 +72,7 @@ async def main():
             if "tchau" in transcricao.lower():
                 break
     finally:
-        keepalive.cancel()
-        await connection.close()
+        await transcritor.fechar()
 
 
 asyncio.run(main())
