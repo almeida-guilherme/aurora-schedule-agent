@@ -35,7 +35,28 @@ def montar_grafo():
     g = StateGraph(EstadoAurora)
 
     g.add_node("entender", nos.entender)
-    for nome in ["responder_cardapio", "responder_informacao", "responder_outro", "coletar_dados","criar_reserva","despedir"]:
+    g.add_node("coletar_dados", nos.coletar_dados)
+    g.add_node("verificar_disponibilidade", nos.verificar_disponibilidade)
+
+    g.add_conditional_edges(
+        "coletar_dados",
+        lambda state: END if nos.campos_faltando(state) else "verificar_disponibilidade",
+    )
+    g.add_node("coletar_detalhes", nos.coletar_detalhes)
+    g.add_conditional_edges(
+        "verificar_disponibilidade",
+        lambda state: "coletar_detalhes" if state.get("disponivel") else END,
+        ["coletar_detalhes", END],
+    )
+    g.add_node("confirmar", nos.confirmar)
+    g.add_conditional_edges(
+        "coletar_detalhes",
+        lambda state: END if nos.detalhes_faltando(state) else "confirmar",
+        ["confirmar", END],
+    )
+    g.add_edge("confirmar", END)
+
+    for nome in ["responder_cardapio", "responder_informacao", "responder_outro","criar_reserva","despedir"]:
         g.add_node(nome, getattr(nos,nome))
         g.add_edge(nome,END)
 
@@ -49,6 +70,10 @@ if __name__ == "__main__":
 
     grafo = montar_grafo()
     config = {"configurable": {"thread_id": "ligacao-teste"}}
+
+    import agenda
+    for _ in range(4):
+        agenda._reservas.append({"data": "2026-12-26", "hora": 20, "pessoas": 10})
 
     while True:
         fala = input("\nVocê: ")

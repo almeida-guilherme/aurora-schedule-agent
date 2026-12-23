@@ -17,3 +17,6 @@ def montar_calendario(hoje: date | None = None, dias: int = DIAS_NO_CALENDARIO) 
 
     return "\n".join(linhas)
 
+def formatar_data(dia_iso:str ) -> str:
+    d = date.fromisoformat(dia_iso)
+    return f"{DIAS_DA_SEMANA[d.weekday()]}, dia {d.day}"
