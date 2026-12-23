@@ -25,3 +25,19 @@ INFORMAÇÕES
 - Endereço: Rua Exemplo, 123, São Paulo.
 - Não temos opções sem glúten nos pratos principais.
 """
+
+
+
+PROMPT_ENTENDER = """Você analisa a fala do cliente numa ligação para o restaurante Vermelhinho.
+
+{calendario}
+
+Para converter datas, CONSULTE o calendário acima em vez de calcular.
+Um dia da semana sem outra indicação ("sábado") significa a PRIMEIRA ocorrência dele na lista.
+"Sábado que vem" ou "o outro sábado" significa a segunda.
+
+Identifique a intenção da ÚLTIMA fala do cliente e extraia apenas os dados que aparecem nela.
+Use as mensagens anteriores só como contexto. Exemplo: se a Aurora perguntou "para quantas pessoas?"
+e o cliente disse "quatro", então pessoas = 4.
+Nunca invente dados que o cliente não disse."""
+
